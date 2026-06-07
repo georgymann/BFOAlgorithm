@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:BfoApp"
+        x:Class="BfoApp.MainWindow"
+        Width="820" Height="560"
+        Title="Алгоритм бактериального поиска пищи (BFO)">
+
+    <Grid ColumnDefinitions="270,*" Margin="10">
+
+        <!-- Левая панель: параметры и результат -->
+        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock Text="Параметры алгоритма" FontWeight="Bold" Margin="0,0,0,8"/>
+
+            <Grid ColumnDefinitions="*,80" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  Margin="0,0,0,8">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Размер популяции S" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="0" Grid.Column="1" x:Name="boxPopulation" Text="50"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Шагов хемотаксиса Nc" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="1" Grid.Column="1" x:Name="boxChemotaxis" Text="50"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Длина плавания Ns" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="2" Grid.Column="1" x:Name="boxSwim" Text="4"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Шагов репродукции Nre" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="3" Grid.Column="1" x:Name="boxReproduction" Text="4"/>
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Циклов элиминации Ned" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="4" Grid.Column="1" x:Name="boxElimination" Text="2"/>
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Вероятность Ped" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="5" Grid.Column="1" x:Name="boxProb" Text="0,25"/>
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Длина шага C" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="6" Grid.Column="1" x:Name="boxStep" Text="0,1"/>
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="Размерность D" VerticalAlignment="Center"/>
+                <TextBox   Grid.Row="7" Grid.Column="1" x:Name="boxDimension" Text="2"/>
+            </Grid>
+
+            <Button Content="Запустить" Click="OnRunClick" Width="120" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Результат" FontWeight="Bold"/>
+            <TextBlock x:Name="resultBox" Text="Решение ещё не найдено." TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Правая часть: область визуализации и график сходимости -->
+        <Grid Grid.Column="1" RowDefinitions="*,140">
+            <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1">
+                <local:SearchSpaceView x:Name="spaceView"/>
+            </Border>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+                <TextBlock Text="График сходимости" FontWeight="Bold"/>
+                <local:ConvergenceChart x:Name="chart" Height="110"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
